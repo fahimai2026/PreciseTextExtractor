@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A system user",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "number", "description": "Timestamp" }
+      },
+      "required": ["name", "email", "role", "createdAt"]
+    },
+    "OCRRequest": {
+      "title": "OCRRequest",
+      "description": "An OCR extraction job",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "extractedText": { "type": "string" },
+        "confidence": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "fileName", "extractedText", "confidence", "createdAt"]
+    },
+    "Translation": {
+      "title": "Translation",
+      "description": "A translation associated with an OCR request",
+      "type": "object",
+      "properties": {
+        "ocrRequestId": { "type": "string" },
+        "userId": { "type": "string" },
+        "sourceLanguage": { "type": "string" },
+        "targetLanguage": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ocrRequestId", "userId", "targetLanguage", "translatedText", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/ocr_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/OCRRequest" },
+      "description": "OCR Extractions"
+    },
+    "/translations/{translationId}": {
+      "schema": { "$ref": "#/entities/Translation" },
+      "description": "Translated documents"
+    }
+  }
+}
